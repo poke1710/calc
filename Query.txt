@@ -1,0 +1,12 @@
+<QueryList>
+<Query Id="0" Path="Windows PowerShell">
+<Select Path="Windows PowerShell">*</Select>
+<Select Path="Microsoft-Windows-PowerShell/Operational">*</Select>
+<Select Path="Microsoft-Windows-Sysmon/Operational">*</Select>
+</Query>
+</QueryList>
+
+
+Sysmon64.exe –accepteula -I -n -l
+Sysmon64.exe -c sysmonconfig_Server.xml
+wincollect-7.3.1-28.x64.exe /s /v"/qn INSTALLDIR=\"C:\Program Files\IBM\WinCollect\" AUTHTOKEN=a4a157f7-8bba-4f6c-a771-51fb5b4013f9 FULLCONSOLEADDRESS=192.168.11.8:8413 HOSTNAME=HQ-BIO-DB09 LOG_SOURCE_AUTO_CREATION_ENABLED=False"
